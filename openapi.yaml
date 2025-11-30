@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: Laravel Products API
+  version: 1.0.0
+paths:
+  /api/auth/login:
+    post:
+      summary: Login and get API token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Auth token
+  /api/products:
+    get:
+      summary: List products
+      parameters:
+        - name: only_active
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of products
+    post:
+      summary: Create product
+      responses:
+        '201':
+          description: Created
+  /api/products/{id}:
+    get:
+      summary: Get product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Product details
